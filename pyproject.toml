@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neckrez"
+dynamic = ["version"]
+description = "Python client for the Neckrez API: VPS, dedicated CPU, GPU and bare metal servers paid in crypto"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.8"
+authors = [{ name = "Neckrez", email = "support@neckrez.tech" }]
+keywords = ["neckrez", "vps", "cloud", "api", "sdk", "crypto", "bitcoin", "monero", "gpu", "server"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Internet",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://neckrez.tech"
+Documentation = "https://neckrez.tech/docs/sdk"
+"API reference" = "https://neckrez.tech/docs/api"
+Source = "https://github.com/Sauberr/neckrez-python"
+Changelog = "https://github.com/Sauberr/neckrez-python/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/neckrez/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/neckrez"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
